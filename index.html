@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatma's Virtual Living Room</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene background="color: #D9E8F0">
+    <!-- ==================== FLOOR ==================== -->
+    <a-box
+      position="0 -0.05 -3"
+      width="8"
+      height="0.1"
+      depth="6"
+      color="#B8895B">
+    </a-box>
+    <!-- ==================== WALLS ==================== -->
+    <!-- Back Wall - Beige -->
+    <a-box
+      position="0 1.5 -6"
+      width="8"
+      height="3"
+      depth="0.1"
+      color="#E8D8C3">
+    </a-box>
+    <!-- Left Wall - Beige -->
+    <a-box
+      position="-4 1.5 -3"
+      width="0.1"
+      height="3"
+      depth="6"
+      color="#E8D8C3">
+    </a-box>
+    <!-- Right Wall - Beige -->
+    <a-box
+      position="4 1.5 -3"
+      width="0.1"
+      height="3"
+      depth="6"
+      color="#E8D8C3">
+    </a-box>
+    <!-- ==================== LEFT SOFA ==================== -->
+    <a-entity id="sofa-left" position="-2.1 0 -4">
+      <!-- Seat -->
+      <a-box
+        position="0 0.55 0"
+        width="2.4"
+        height="0.35"
+        depth="0.9"
+        color="#98C9B5">
+      </a-box>
+      <!-- Back -->
+      <a-box
+        position="0 1.15 -0.35"
+        width="2.4"
+        height="1.1"
+        depth="0.25"
+        color="#98C9B5">
+      </a-box>
+      <!-- Left Arm -->
+      <a-box
+        position="-1.15 0.9 0"
+        width="0.2"
+        height="0.7"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Right Arm -->
+      <a-box
+        position="1.15 0.9 0"
+        width="0.2"
+        height="0.7"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Legs -->
+      <a-box
+        position="-0.9 0.25 0.3"
+        width="0.12"
+        height="0.35"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.9 0.25 0.3"
+        width="0.12"
+        height="0.35"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+    </a-entity>
+    <!-- ==================== RIGHT SOFA ==================== -->
+    <a-entity id="sofa-right" position="2.1 0 -4">
+      <!-- Seat -->
+      <a-box
+        position="0 0.55 0"
+        width="2.4"
+        height="0.35"
+        depth="0.9"
+        color="#98C9B5">
+      </a-box>
+      <!-- Back -->
+      <a-box
+        position="0 1.15 -0.35"
+        width="2.4"
+        height="1.1"
+        depth="0.25"
+        color="#98C9B5">
+      </a-box>
+      <!-- Left Arm -->
+      <a-box
+        position="-1.15 0.9 0"
+        width="0.2"
+        height="0.7"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Right Arm -->
+      <a-box
+        position="1.15 0.9 0"
+        width="0.2"
+        height="0.7"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Legs -->
+      <a-box
+        position="-0.9 0.25 0.3"
+        width="0.12"
+        height="0.35"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.9 0.25 0.3"
+        width="0.12"
+        height="0.35"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+    </a-entity>
+    <!-- ==================== LEFT ARMCHAIR ==================== -->
+    <a-entity
+      id="chair-left"
+      position="-1.7 0 -1.7">
+      <!-- Seat -->
+      <a-box
+        position="0 0.5 0"
+        width="1"
+        height="0.3"
+        depth="1"
+        color="#98C9B5">
+      </a-box>
+      <!-- Back -->
+      <a-box
+        position="0 1 -0.4"
+        width="1"
+        height="1"
+        depth="0.2"
+        color="#98C9B5">
+      </a-box>
+      <!-- Arms -->
+      <a-box
+        position="-0.45 0.8 0"
+        width="0.15"
+        height="0.6"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <a-box
+        position="0.45 0.8 0"
+        width="0.15"
+        height="0.6"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Legs -->
+      <a-box
+        position="-0.35 0.22 0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.35 0.22 0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="-0.35 0.22 -0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.35 0.22 -0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+    </a-entity>
+    <!-- ==================== RIGHT ARMCHAIR ==================== -->
+    <a-entity
+      id="chair-right"
+      position="1.7 0 -1.7">
+      <!-- Seat -->
+      <a-box
+        position="0 0.5 0"
+        width="1"
+        height="0.3"
+        depth="1"
+        color="#98C9B5">
+      </a-box>
+      <!-- Back -->
+      <a-box
+        position="0 1 -0.4"
+        width="1"
+        height="1"
+        depth="0.2"
+        color="#98C9B5">
+      </a-box>
+      <!-- Arms -->
+      <a-box
+        position="-0.45 0.8 0"
+        width="0.15"
+        height="0.6"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <a-box
+        position="0.45 0.8 0"
+        width="0.15"
+        height="0.6"
+        depth="0.9"
+        color="#82B8A2">
+      </a-box>
+      <!-- Legs -->
+      <a-box
+        position="-0.35 0.22 0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.35 0.22 0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="-0.35 0.22 -0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.35 0.22 -0.35"
+        width="0.1"
+        height="0.35"
+        depth="0.1"
+        color="#6B5140">
+      </a-box>
+    </a-entity>
+    <!-- ==================== COFFEE TABLE ==================== -->
+    <a-entity id="coffee-table" position="0 0 -3">
+      <!-- Table Top -->
+      <a-box
+        position="0 0.65 0"
+        width="2"
+        height="0.15"
+        depth="1.1"
+        color="#9A704A">
+      </a-box>
+      <!-- Legs -->
+      <a-box
+        position="-0.75 0.3 -0.35"
+        width="0.12"
+        height="0.6"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.75 0.3 -0.35"
+        width="0.12"
+        height="0.6"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="-0.75 0.3 0.35"
+        width="0.12"
+        height="0.6"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+      <a-box
+        position="0.75 0.3 0.35"
+        width="0.12"
+        height="0.6"
+        depth="0.12"
+        color="#6B5140">
+      </a-box>
+    </a-entity>
+    <!-- ==================== WALL PAINTING ==================== -->
+    <!-- Painting Frame -->
+    <a-box
+      position="0 1.8 -5.92"
+      width="2"
+      height="1.4"
+      depth="0.08"
+      color="#6B5140">
+    </a-box>
+    <!-- Painting -->
+    <a-box
+      position="0 1.8 -5.87"
+      width="1.7"
+      height="1.1"
+      depth="0.04"
+      color="#A8CDBD">
+    </a-box>
+    <!-- Simple Painting Detail -->
+    <a-circle
+      position="0 1.8 -5.83"
+      radius="0.28"
+      color="#E8D8C3"
+      rotation="0 0 0">
+    </a-circle>
+    <!-- ==================== CAMERA ==================== -->
+    <a-camera
+      position="0 1.6 0"
+      look-controls
+      wasd-controls="acceleration: 18">
+    </a-camera>
+    <!-- ==================== VR CONTROLS TEXT ==================== -->
+    <a-text
+      value="W / A / S / D  -  Move     |     Mouse  -  Look Around"
+      position="0 2.7 -5.7"
+      align="center"
+      width="5"
+      color="#6B5140">
+    </a-text>
+  </a-scene>
+</body>
+</html>
