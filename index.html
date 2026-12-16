@@ -5,8 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fatma's Virtual Living Room</title>
   <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <style>
+    /* Mobile Touch Controls */
+    #controls {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      width: 150px;
+      height: 150px;
+      z-index: 9999;
+      user-select: none;
+      touch-action: none;
+    }
+    .control-btn {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 25px;
+      font-weight: bold;
+      color: #6B5140;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .control-btn:active {
+      background: rgba(152, 201, 181, 0.9);
+    }
+    #forward {
+      top: 0;
+      left: 50px;
+    }
+    #left {
+      top: 50px;
+      left: 0;
+    }
+    #right {
+      top: 50px;
+      left: 100px;
+    }
+    #backward {
+      top: 100px;
+      left: 50px;
+    }
+    #control-title {
+      position: absolute;
+      bottom: 180px;
+      left: 25px;
+      z-index: 9999;
+      color: #6B5140;
+      background: rgba(255,255,255,0.75);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
+  <!-- ==================== MOBILE CONTROLS ==================== -->
+  <div id="control-title">
+    Touch Controls
+  </div>
+  <div id="controls">
+    <button id="forward" class="control-btn">▲</button>
+    <button id="left" class="control-btn">◀</button>
+    <button id="right" class="control-btn">▶</button>
+    <button id="backward" class="control-btn">▼</button>
+  </div>
   <a-scene background="color: #D9E8F0">
     <!-- ==================== FLOOR ==================== -->
     <a-box
@@ -17,7 +83,7 @@
       color="#B8895B">
     </a-box>
     <!-- ==================== WALLS ==================== -->
-    <!-- Back Wall - Beige -->
+    <!-- Back Wall -->
     <a-box
       position="0 1.5 -6"
       width="8"
@@ -25,7 +91,7 @@
       depth="0.1"
       color="#E8D8C3">
     </a-box>
-    <!-- Left Wall - Beige -->
+    <!-- Left Wall -->
     <a-box
       position="-4 1.5 -3"
       width="0.1"
@@ -33,7 +99,7 @@
       depth="6"
       color="#E8D8C3">
     </a-box>
-    <!-- Right Wall - Beige -->
+    <!-- Right Wall -->
     <a-box
       position="4 1.5 -3"
       width="0.1"
@@ -144,7 +210,8 @@
     <!-- ==================== LEFT ARMCHAIR ==================== -->
     <a-entity
       id="chair-left"
-      position="-1.7 0 -1.7">
+      position="-1.7 0 -1.7"
+      rotation="0 180 0">
       <!-- Seat -->
       <a-box
         position="0 0.5 0"
@@ -209,7 +276,8 @@
     <!-- ==================== RIGHT ARMCHAIR ==================== -->
     <a-entity
       id="chair-right"
-      position="1.7 0 -1.7">
+      position="1.7 0 -1.7"
+      rotation="0 180 0">
       <!-- Seat -->
       <a-box
         position="0 0.5 0"
@@ -312,7 +380,6 @@
       </a-box>
     </a-entity>
     <!-- ==================== WALL PAINTING ==================== -->
-    <!-- Painting Frame -->
     <a-box
       position="0 1.8 -5.92"
       width="2"
@@ -320,7 +387,6 @@
       depth="0.08"
       color="#6B5140">
     </a-box>
-    <!-- Painting -->
     <a-box
       position="0 1.8 -5.87"
       width="1.7"
@@ -328,12 +394,10 @@
       depth="0.04"
       color="#A8CDBD">
     </a-box>
-    <!-- Simple Painting Detail -->
     <a-circle
       position="0 1.8 -5.83"
       radius="0.28"
-      color="#E8D8C3"
-      rotation="0 0 0">
+      color="#E8D8C3">
     </a-circle>
     <!-- ==================== CAMERA ==================== -->
     <a-camera
@@ -341,14 +405,68 @@
       look-controls
       wasd-controls="acceleration: 18">
     </a-camera>
-    <!-- ==================== VR CONTROLS TEXT ==================== -->
-    <a-text
-      value="W / A / S / D  -  Move     |     Mouse  -  Look Around"
-      position="0 2.7 -5.7"
-      align="center"
-      width="5"
-      color="#6B5140">
-    </a-text>
+    <!-- ==================== CONTROLS SCRIPT ==================== -->
+    <script>
+      const camera = document.querySelector('a-camera');
+      const speed = 0.08;
+      function moveCamera(direction) {
+        const cameraPosition = camera.getAttribute('position');
+        if (direction === 'forward') {
+          cameraPosition.z -= speed;
+        }
+        if (direction === 'backward') {
+          cameraPosition.z += speed;
+        }
+        if (direction === 'left') {
+          cameraPosition.x -= speed;
+        }
+        if (direction === 'right') {
+          cameraPosition.x += speed;
+        }
+        camera.setAttribute('position', cameraPosition);
+      }
+      function startMoving(button, direction) {
+        const move = () => {
+          moveCamera(direction);
+        };
+        button.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          move();
+          button.moveInterval = setInterval(move, 50);
+        });
+        button.addEventListener('touchend', function(e) {
+          e.preventDefault();
+          clearInterval(button.moveInterval);
+        });
+        button.addEventListener('mousedown', function(e) {
+          e.preventDefault();
+          move();
+          button.moveInterval = setInterval(move, 50);
+        });
+        button.addEventListener('mouseup', function() {
+          clearInterval(button.moveInterval);
+        });
+        button.addEventListener('mouseleave', function() {
+          clearInterval(button.moveInterval);
+        });
+      }
+      startMoving(
+        document.getElementById('forward'),
+        'forward'
+      );
+      startMoving(
+        document.getElementById('backward'),
+        'backward'
+      );
+      startMoving(
+        document.getElementById('left'),
+        'left'
+      );
+      startMoving(
+        document.getElementById('right'),
+        'right'
+      );
+    </script>
   </a-scene>
 </body>
 </html>
